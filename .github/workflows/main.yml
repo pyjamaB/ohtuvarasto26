@@ -19,6 +19,9 @@ jobs:
       - name: Run tests
         run: uv run coverage run --branch -m pytest
 
+      - name: Run Robot Framework tests
+        run: uv run robot src/tests/warehouse.robot
+
       - name: Coverage report
         run: uv run coverage xml
       - name: Coverage report to Codecov
