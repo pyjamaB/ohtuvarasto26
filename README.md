@@ -19,14 +19,8 @@ take items from that warehouse.
 
 ## Running the tests
 
-Run the warehouse unit tests with:
+Run the warehouse unit and web-interface tests with:
 
 ```sh
 uv run coverage run --branch -m pytest
-```
-
-Run the Robot Framework web-interface tests separately with:
-
-```sh
-uv run robot src/tests/warehouse.robot
 ```
