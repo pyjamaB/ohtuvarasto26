@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Warehouse inventory</title>
+  </head>
+  <body>
+    <main>
+      <h1>Warehouse inventory</h1>
+
+      {% if error %}
+        <p role="alert">{{ error }}</p>
+      {% endif %}
+
+      <section aria-labelledby="create-heading">
+        <h2 id="create-heading">Create a warehouse</h2>
+        <form action="{{ url_for('warehouse.create_warehouse') }}" method="post">
+          <label for="name">Name</label>
+          <input id="name" name="name" required>
+          <label for="volume">Volume</label>
+          <input id="volume" name="volume" type="number" min="0" step="any" required>
+          <button type="submit">Create warehouse</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="warehouses-heading">
+        <h2 id="warehouses-heading">Warehouses</h2>
+        {% if warehouses %}
+          <ul>
+            {% for warehouse in warehouses %}
+              <li>
+                <h3>{{ warehouse.name }}</h3>
+                <p>Inventory: {{ warehouse.inventory.saldo }} / {{ warehouse.inventory.tilavuus }}</p>
+                <form action="{{ url_for('warehouse.update_inventory', warehouse_id=loop.index0) }}" method="post">
+                  <label for="quantity-{{ loop.index0 }}">Quantity</label>
+                  <input id="quantity-{{ loop.index0 }}" name="quantity" type="number" min="0" step="any" required>
+                  <button name="action" value="add" type="submit">Add items</button>
+                  <button name="action" value="remove" type="submit">Take items</button>
+                </form>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>No warehouses yet.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
